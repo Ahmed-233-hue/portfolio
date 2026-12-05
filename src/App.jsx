@@ -97,6 +97,9 @@ const translations = {
     whatsappLabel: "تواصل عبر واتساب",
     heroNote: "واجهة مدروسة. تجربة أسرع.",
     scroll: "اكتشف المزيد",
+    experienceLabel: "سنوات خبرة",
+    projectLabel: "مشاريع قيد التطوير",
+    technologyLabel: "تقنيات حديثة",
     workEyebrow: "مختارات من أعمالي",
     workTitle: "أفكار، صارت",
     workAccent: "تجارب.",
@@ -137,6 +140,9 @@ const translations = {
     whatsappLabel: "Chat on WhatsApp",
     heroNote: "Thoughtful UI. Faster experiences.",
     scroll: "Scroll to explore",
+    experienceLabel: "Years learning",
+    projectLabel: "Projects in development",
+    technologyLabel: "Modern technologies",
     workEyebrow: "A selection of work",
     workTitle: "Ideas made",
     workAccent: "tangible.",
@@ -254,6 +260,20 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
+  const handleHeroPointerMove = (event) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    event.currentTarget.style.setProperty("--tilt-x", `${y * -4}deg`);
+    event.currentTarget.style.setProperty("--tilt-y", `${x * 5}deg`);
+  };
+
+  const resetHeroTilt = (event) => {
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  };
+
   return (
     <main>
       <div className="header-bar">
@@ -336,14 +356,19 @@ function App() {
             {copy.scroll}
           </a>
         </div>
-        <div className="hero-visual" aria-label={copy.heroNote}>
+        <div
+          className="hero-visual"
+          aria-label={copy.heroNote}
+          onPointerMove={handleHeroPointerMove}
+          onPointerLeave={resetHeroTilt}
+        >
           <img
             className="hero-photo"
-            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=90"
+            src="/images/me.jpg"
             alt={
               isArabic
-                ? "مساحة عمل لمطور واجهات على مكتبه"
-                : "A frontend developer’s workspace"
+                ? "أحمد عطية، مطور واجهات أمامية"
+                : "Ahmed Attia, frontend developer"
             }
           />
           <div className="hero-photo-shade" />
@@ -369,6 +394,20 @@ function App() {
           <div className="hero-caption">
             <Sparkles size={15} />
             {copy.heroNote}
+          </div>
+        </div>
+        <div className="hero-stats" aria-label="Portfolio statistics">
+          <div>
+            <strong>2+</strong>
+            <span>{copy.experienceLabel}</span>
+          </div>
+          <div>
+            <strong>{projects.length}</strong>
+            <span>{copy.projectLabel}</span>
+          </div>
+          <div>
+            <strong>6+</strong>
+            <span>{copy.technologyLabel}</span>
           </div>
         </div>
       </section>
@@ -448,11 +487,11 @@ function App() {
         <div className="about-inner section-shell">
           <div className="about-visual">
             <img
-              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=85"
+              src="/images/me.jpg"
               alt={
                 isArabic
-                  ? "تفاصيل مساحة عمل عصرية"
-                  : "A detail from a contemporary workspace"
+                  ? "أحمد عطية، مطور واجهات أمامية"
+                  : "Ahmed Attia, frontend developer"
               }
               loading="lazy"
             />
