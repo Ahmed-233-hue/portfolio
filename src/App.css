@@ -754,6 +754,10 @@ html[lang="ar"] .contact-content h2 {
   .contact-section {
     margin-block: 72px;
   }
+  .programming-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
 }
 @media (max-width: 620px) {
   .section-shell,
@@ -962,6 +966,69 @@ html[lang="ar"] .contact-content h2 {
   cursor: pointer;
   opacity: 1;
   transform: none;
+}
+.programming-section {
+  background: #031f25;
+}
+.programming-inner {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  align-items: end;
+  gap: 60px;
+  padding-block: 105px;
+}
+.programming-heading h2 {
+  max-width: 520px;
+  margin: 16px 0 18px;
+  font: 500 42px/1.25 var(--display);
+}
+html[lang="ar"] .programming-heading h2 {
+  font-family: var(--arabic);
+  line-height: 1.5;
+}
+.programming-heading > p:last-child {
+  max-width: 500px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+.programming-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+}
+.programming-card {
+  min-height: 250px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 24px;
+  border-inline-end: 1px solid var(--line);
+}
+.programming-card:last-child {
+  border-inline-end: 0;
+}
+.programming-card > span {
+  color: var(--orange);
+  font: 600 10px/1 var(--mono);
+}
+.programming-card > svg {
+  color: var(--orange);
+}
+.programming-card h3 {
+  margin: 10px 0 0;
+  font: 700 16px/1.35 var(--display);
+}
+.programming-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+html[lang="ar"] .programming-card h3,
+html[lang="ar"] .programming-card p {
+  font-family: var(--arabic);
 }
 .journal-section {
   padding-block: 108px;
@@ -1179,6 +1246,23 @@ html[lang="ar"] .testimonial-card blockquote {
 @media (max-width: 620px) {
   .project-filters {
     margin-top: 0;
+  }
+  .programming-inner {
+    padding-block: 68px;
+  }
+  .programming-heading h2 {
+    font-size: 31px;
+  }
+  .programming-grid {
+    grid-template-columns: 1fr;
+  }
+  .programming-card {
+    min-height: 190px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .programming-card:last-child {
+    border-bottom: 0;
   }
   .journal-section {
     padding-block: 70px;

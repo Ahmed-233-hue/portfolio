@@ -91,6 +91,7 @@ const translations = {
     availability: "متاح لمشاريع جديدة",
     navWork: "أعمالي",
     navAbout: "عنّي",
+    navProgramming: "البرمجة",
     navContact: "تواصل معي",
     filterAll: "الكل",
     filterWeb: "واجهات ويب",
@@ -138,6 +139,10 @@ const translations = {
     blogTitle: "أفكار من رحلتي البرمجية",
     testimonialsEyebrow: "آراء العملاء",
     testimonialsTitle: "الكلمة للناس الذين عملنا معهم",
+    programmingEyebrow: "قسم البرمجة",
+    programmingTitle: "أفكر بالكود قبل أن أكتب الواجهة",
+    programmingText:
+      "أبني استخدامًا واضحًا مع بنية قابلة للتوسع، وأبدأ من المنطق والمكونات ثم أصقل التجربة بصريًا.",
     formName: "الاسم",
     formEmail: "البريد الإلكتروني",
     formSubject: "الموضوع",
@@ -150,6 +155,7 @@ const translations = {
     availability: "Available for new projects",
     navWork: "Work",
     navAbout: "About",
+    navProgramming: "Programming",
     navContact: "Contact",
     filterAll: "All",
     filterWeb: "Web",
@@ -197,6 +203,10 @@ const translations = {
     blogTitle: "Notes from my development journey",
     testimonialsEyebrow: "Client testimonials",
     testimonialsTitle: "What people say about working together",
+    programmingEyebrow: "Programming",
+    programmingTitle: "I think about code before shaping the interface",
+    programmingText:
+      "I build clear interactions with scalable structure, starting with logic and components before refining the visual experience.",
     formName: "Name",
     formEmail: "Email",
     formSubject: "Subject",
@@ -283,7 +293,14 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const sections = ["work", "about", "journal", "contact"]
+    const sections = [
+      "work",
+      "about",
+      "programming",
+      "journal",
+      "testimonials",
+      "contact",
+    ]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -301,7 +318,7 @@ function App() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const items = document.querySelectorAll(
-      ".section-heading, .project, .about-visual, .about-copy, .contact-content",
+      ".section-heading, .project, .about-visual, .about-copy, .programming-heading, .programming-card, .contact-content",
     );
     const observer = new IntersectionObserver(
       (entries) => {
@@ -362,10 +379,26 @@ function App() {
               {copy.navAbout}
             </a>
             <a
+              href="#programming"
+              className={
+                activeSection === "programming" ? "is-active" : undefined
+              }
+            >
+              {copy.navProgramming}
+            </a>
+            <a
               href="#journal"
               className={activeSection === "journal" ? "is-active" : undefined}
             >
               {copy.blogEyebrow}
+            </a>
+            <a
+              href="#testimonials"
+              className={
+                activeSection === "testimonials" ? "is-active" : undefined
+              }
+            >
+              {copy.testimonialsEyebrow}
             </a>
             <a
               href="#contact"
@@ -622,6 +655,61 @@ function App() {
       </section>
 
       <section
+        className="programming-section"
+        id="programming"
+        aria-labelledby="programming-title"
+      >
+        <div className="programming-inner section-shell">
+          <div className="programming-heading">
+            <p className="section-eyebrow">
+              <span>03</span>
+              {copy.programmingEyebrow}
+            </p>
+            <h2 id="programming-title">{copy.programmingTitle}</h2>
+            <p>{copy.programmingText}</p>
+          </div>
+          <div className="programming-grid">
+            {[
+              isArabic
+                ? [
+                    "React & Vite",
+                    "مكونات قابلة لإعادة الاستخدام وحالة تطبيق واضحة.",
+                  ]
+                : [
+                    "React & Vite",
+                    "Reusable components and predictable application state.",
+                  ],
+              isArabic
+                ? [
+                    "JavaScript",
+                    "منطق نظيف، عمليات قابلة للاختبار، وتجربة خالية من المفاجآت.",
+                  ]
+                : [
+                    "JavaScript",
+                    "Clean logic, testable interactions, and predictable behavior.",
+                  ],
+              isArabic
+                ? [
+                    "Responsive UI",
+                    "واجهات مرنة تعمل جيدًا على الكمبيوتر والموبايل.",
+                  ]
+                : [
+                    "Responsive UI",
+                    "Flexible interfaces that work across desktop and mobile.",
+                  ],
+            ].map(([title, detail], index) => (
+              <article className="programming-card" key={title}>
+                <span>0{index + 1}</span>
+                <Terminal size={21} strokeWidth={1.5} />
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
         className="journal-section section-shell"
         id="journal"
         aria-labelledby="journal-title"
@@ -629,7 +717,7 @@ function App() {
         <div className="section-heading">
           <div>
             <p className="section-eyebrow">
-              <span>03</span>
+              <span>04</span>
               {copy.blogEyebrow}
             </p>
             <h2 id="journal-title">{copy.blogTitle}</h2>
@@ -667,11 +755,12 @@ function App() {
 
       <section
         className="testimonials-section"
+        id="testimonials"
         aria-labelledby="testimonials-title"
       >
         <div className="section-shell">
           <p className="section-eyebrow">
-            <span>04</span>
+            <span>05</span>
             {copy.testimonialsEyebrow}
           </p>
           <h2 id="testimonials-title">{copy.testimonialsTitle}</h2>
@@ -712,7 +801,7 @@ function App() {
       >
         <div className="contact-topline">
           <p className="section-eyebrow">
-            <span>03</span>
+            <span>06</span>
             {copy.contactEyebrow}
           </p>
           <Mail size={21} strokeWidth={1.5} />
