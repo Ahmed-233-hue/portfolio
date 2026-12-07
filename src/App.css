@@ -183,7 +183,8 @@ html[lang="ar"] .hero h1 {
   min-width: 0;
   height: 490px;
   background: #d5d0c9;
-  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
   transition: transform 0.18s ease-out;
   animation: rise-in 0.8s 0.1s both;
 }
@@ -437,7 +438,7 @@ html[lang="ar"] .section-heading h2 {
   color: var(--orange);
 }
 .project-description {
-  min-height: 47px;
+  min-height: 0;
   margin: 15px 0 16px;
   color: var(--muted);
   font-size: 11px;
@@ -934,6 +935,277 @@ html[lang="ar"] .contact-content h2 {
   }
   .back-to-top {
     font-size: 9px;
+  }
+}
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -10px 0 30px;
+}
+.project-filters button {
+  min-height: 38px;
+  padding-inline: 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: 600 12px/1 var(--sans);
+}
+.project-filters button.is-active {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #062d32;
+}
+.project-code-button {
+  border: 0;
+  cursor: pointer;
+  opacity: 1;
+  transform: none;
+}
+.journal-section {
+  padding-block: 108px;
+}
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.journal-card {
+  min-height: 210px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 25px;
+  padding: 24px;
+  border-inline-end: 1px solid var(--line);
+}
+.journal-card:last-child {
+  border-inline-end: 0;
+}
+.journal-index,
+.journal-date {
+  color: var(--orange);
+  font: 600 10px/1 var(--mono);
+}
+.journal-card p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.journal-card h3 {
+  margin: 0;
+  font: 700 18px/1.5 var(--display);
+}
+html[lang="ar"] .journal-card h3 {
+  font-family: var(--arabic);
+}
+.testimonials-section {
+  padding-block: 95px;
+  background: var(--soft);
+}
+.testimonials-section h2 {
+  max-width: 720px;
+  margin: 14px 0 38px;
+  font: 500 42px/1.25 var(--display);
+}
+html[lang="ar"] .testimonials-section h2 {
+  font-family: var(--arabic);
+  line-height: 1.5;
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.testimonial-card {
+  min-height: 230px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: #062d32;
+}
+.testimonial-card svg {
+  color: var(--orange);
+}
+.testimonial-card blockquote {
+  min-height: 104px;
+  margin: 20px 0 16px;
+  font: 600 15px/1.8 var(--display);
+}
+html[lang="ar"] .testimonial-card blockquote {
+  font-family: var(--arabic);
+}
+.testimonial-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.contact-section {
+  min-height: auto;
+}
+.contact-content {
+  max-width: 760px;
+}
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px auto 8px;
+  text-align: start;
+}
+.contact-form label {
+  display: grid;
+  gap: 7px;
+}
+.contact-form label span {
+  color: #d3e4e1;
+  font-size: 11px;
+  font-weight: 600;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #ffffff36;
+  border-radius: 0;
+  background: #ffffff08;
+  color: white;
+  font: 14px/1.5 var(--sans);
+  outline: none;
+}
+.contact-form input {
+  height: 46px;
+  padding-inline: 13px;
+}
+.contact-form textarea {
+  resize: vertical;
+  min-height: 112px;
+  padding: 12px 13px;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--orange);
+}
+.contact-form-wide {
+  grid-column: 1 / -1;
+}
+.contact-submit {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  background: var(--orange);
+  color: #062d32;
+  cursor: pointer;
+  font: 700 12px/1 var(--sans);
+}
+.form-status {
+  margin: 0;
+  color: var(--orange-dark);
+  text-align: center;
+  font-size: 11px;
+}
+.code-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #02191ccc;
+  backdrop-filter: blur(8px);
+}
+.code-modal {
+  width: min(620px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #062d32;
+  box-shadow: 0 24px 80px #0008;
+}
+.code-modal header {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.code-modal header > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.code-modal header p,
+.code-modal header h2 {
+  margin: 0;
+}
+.code-modal header p {
+  color: var(--muted);
+  font-size: 10px;
+}
+.code-modal header h2 {
+  margin-top: 3px;
+  font: 700 16px/1 var(--mono);
+}
+.code-modal-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #062d32;
+}
+.code-modal header button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.code-modal pre {
+  min-height: 260px;
+  margin: 0;
+  overflow: auto;
+  padding: 25px;
+  background: #031f25;
+  color: #bfe7df;
+  direction: ltr;
+  text-align: left;
+  font: 13px/1.9 var(--mono);
+}
+@media (max-width: 620px) {
+  .project-filters {
+    margin-top: 0;
+  }
+  .journal-section {
+    padding-block: 70px;
+  }
+  .journal-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+  .journal-card {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .testimonials-section {
+    padding-block: 68px;
+  }
+  .testimonials-section h2 {
+    font-size: 31px;
+  }
+  .testimonial-card {
+    min-height: 210px;
+  }
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+  .contact-form label,
+  .contact-form-wide {
+    grid-column: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {

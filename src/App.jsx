@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Asterisk,
   BookOpen,
@@ -13,8 +14,12 @@ import {
   Mail,
   MessageCircle,
   Microscope,
+  Send,
   Sparkles,
   Store,
+  Terminal,
+  User,
+  X,
 } from "lucide-react";
 import "./App.css";
 
@@ -45,6 +50,7 @@ const projects = [
     },
     status: { ar: "قيد التطوير", en: "In development" },
     tags: ["React", "Vite", "AI"],
+    filter: ["web", "ai"],
     link: "", // رابط المشروع لما يجهز (GitHub أو رابط مباشر)
   },
   {
@@ -59,6 +65,7 @@ const projects = [
     },
     status: { ar: "قيد التطوير", en: "In development" },
     tags: ["React", "RTL", "Dashboard"],
+    filter: ["web", "dashboard"],
     link: "",
   },
   {
@@ -73,6 +80,7 @@ const projects = [
     },
     status: { ar: "قيد التطوير", en: "In development" },
     tags: ["React", "Vite", "AI"],
+    filter: ["web", "ai"],
     link: "",
   },
 ];
@@ -84,6 +92,10 @@ const translations = {
     navWork: "أعمالي",
     navAbout: "عنّي",
     navContact: "تواصل معي",
+    filterAll: "الكل",
+    filterWeb: "واجهات ويب",
+    filterAi: "ذكاء اصطناعي",
+    filterDashboard: "لوحات تحكم",
     intro: "من الفكرة",
     introAccent: "للتجربة.",
     subtitle:
@@ -120,6 +132,18 @@ const translations = {
     footerNote: "مصمم ومطوّر بعناية.",
     backToTop: "العودة للأعلى",
     projectLink: "التقنيات المستخدمة",
+    codeTitle: "مستعرض الكود",
+    codeFile: "ahmed.js",
+    blogEyebrow: "المجلة التقنية",
+    blogTitle: "أفكار من رحلتي البرمجية",
+    testimonialsEyebrow: "آراء العملاء",
+    testimonialsTitle: "الكلمة للناس الذين عملنا معهم",
+    formName: "الاسم",
+    formEmail: "البريد الإلكتروني",
+    formSubject: "الموضوع",
+    formMessage: "رسالتك",
+    formSubmit: "إرسال الرسالة",
+    formSent: "فتح تطبيق البريد للإرسال",
   },
   en: {
     role: "FRONTEND DEVELOPER",
@@ -127,6 +151,10 @@ const translations = {
     navWork: "Work",
     navAbout: "About",
     navContact: "Contact",
+    filterAll: "All",
+    filterWeb: "Web",
+    filterAi: "AI",
+    filterDashboard: "Dashboards",
     intro: "From idea",
     introAccent: "to experience.",
     subtitle:
@@ -163,6 +191,18 @@ const translations = {
     footerNote: "Designed and built with care.",
     backToTop: "Back to top",
     projectLink: "Built with",
+    codeTitle: "Code preview",
+    codeFile: "ahmed.js",
+    blogEyebrow: "Tech journal",
+    blogTitle: "Notes from my development journey",
+    testimonialsEyebrow: "Client testimonials",
+    testimonialsTitle: "What people say about working together",
+    formName: "Name",
+    formEmail: "Email",
+    formSubject: "Subject",
+    formMessage: "Your message",
+    formSubmit: "Send message",
+    formSent: "Opening your email app",
   },
 };
 
@@ -191,7 +231,28 @@ function App() {
 
   const [activeSection, setActiveSection] = useState("");
   const [copied, setCopied] = useState(false);
+  const [projectFilter, setProjectFilter] = useState("all");
+  const [codeProject, setCodeProject] = useState(null);
+  const [formStatus, setFormStatus] = useState("");
   const progressRef = useRef(null);
+
+  const filteredProjects =
+    projectFilter === "all"
+      ? projects
+      : projects.filter((project) =>
+          Array.isArray(project.filter)
+            ? project.filter.includes(projectFilter)
+            : project.filter === projectFilter,
+        );
+
+  const handleContactSubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = data.get("subject") || "Portfolio contact";
+    const body = `${isArabic ? "الاسم" : "Name"}: ${data.get("name")}\n${isArabic ? "البريد" : "Email"}: ${data.get("email")}\n\n${data.get("message")}`;
+    setFormStatus(copy.formSent);
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   const copyEmail = async () => {
     try {
@@ -222,7 +283,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const sections = ["work", "about", "contact"]
+    const sections = ["work", "about", "journal", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -299,6 +360,12 @@ function App() {
               className={activeSection === "about" ? "is-active" : undefined}
             >
               {copy.navAbout}
+            </a>
+            <a
+              href="#journal"
+              className={activeSection === "journal" ? "is-active" : undefined}
+            >
+              {copy.blogEyebrow}
             </a>
             <a
               href="#contact"
@@ -431,8 +498,29 @@ function App() {
             <Asterisk size={31} strokeWidth={1.25} />
           </span>
         </div>
+        <div
+          className="project-filters"
+          role="group"
+          aria-label={isArabic ? "فلترة المشاريع" : "Filter projects"}
+        >
+          {[
+            ["all", copy.filterAll],
+            ["web", copy.filterWeb],
+            ["ai", copy.filterAi],
+            ["dashboard", copy.filterDashboard],
+          ].map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              className={projectFilter === value ? "is-active" : undefined}
+              onClick={() => setProjectFilter(value)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <div className="project-grid">
-          {projects.map((project) => (
+          {filteredProjects.map((project) => (
             <article className="project" key={project.number}>
               <div className={`project-image ${project.className}`}>
                 <div className="project-art" aria-hidden="true">
@@ -443,17 +531,14 @@ function App() {
                   {project.status[language]}
                 </span>
                 <span className="project-number">{project.number}</span>
-                {project.link && (
-                  <a
-                    className="project-open"
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${copy.viewProject}: ${project.name}`}
-                  >
-                    <ArrowUpRight size={19} />
-                  </a>
-                )}
+                <button
+                  className="project-open project-code-button"
+                  type="button"
+                  onClick={() => setCodeProject(project)}
+                  aria-label={`${copy.codeTitle}: ${project.name}`}
+                >
+                  <Terminal size={18} />
+                </button>
               </div>
               <div className="project-heading">
                 <div>
@@ -537,6 +622,90 @@ function App() {
       </section>
 
       <section
+        className="journal-section section-shell"
+        id="journal"
+        aria-labelledby="journal-title"
+      >
+        <div className="section-heading">
+          <div>
+            <p className="section-eyebrow">
+              <span>03</span>
+              {copy.blogEyebrow}
+            </p>
+            <h2 id="journal-title">{copy.blogTitle}</h2>
+          </div>
+        </div>
+        <div className="journal-grid">
+          {[0, 1, 2].map((index) => (
+            <article className="journal-card" key={index}>
+              <span className="journal-index">0{index + 1}</span>
+              <div>
+                <p>
+                  {isArabic
+                    ? ["React", "التصميم", "الأداء"][index]
+                    : ["React", "UI Design", "Performance"][index]}
+                </p>
+                <h3>
+                  {isArabic
+                    ? [
+                        "كيف أبني واجهات أسهل في الصيانة",
+                        "تفاصيل صغيرة تصنع تجربة أفضل",
+                        "تحسين React بدون تعقيد",
+                      ][index]
+                    : [
+                        "Building interfaces that are easier to maintain",
+                        "Small details that improve an experience",
+                        "Simplifying React performance",
+                      ][index]}
+                </h3>
+              </div>
+              <span className="journal-date">2026</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="testimonials-section"
+        aria-labelledby="testimonials-title"
+      >
+        <div className="section-shell">
+          <p className="section-eyebrow">
+            <span>04</span>
+            {copy.testimonialsEyebrow}
+          </p>
+          <h2 id="testimonials-title">{copy.testimonialsTitle}</h2>
+          <div className="testimonial-grid">
+            {[
+              isArabic
+                ? "كان التواصل سريعًا، والتنفيذ أدق مما توقعت."
+                : "Communication was fast and the result was more precise than expected.",
+              isArabic
+                ? "حولفنا فكرة معقدة لواجهة واضحة وسهلة الاستخدام."
+                : "They turned a complex idea into a clear and easy-to-use interface.",
+              isArabic
+                ? "اهتمام ممتاز بالتفاصيل والأداء، مع تجربة مناسبة للموبايل."
+                : "Excellent attention to detail and performance, with a great mobile experience.",
+            ].map((quote, index) => (
+              <article className="testimonial-card" key={quote}>
+                <User size={24} strokeWidth={1.5} />
+                <blockquote>“{quote}”</blockquote>
+                <p>
+                  {isArabic
+                    ? ["عميل مشروع", "مستخدم المنصة", "شريك تطوير"][index]
+                    : [
+                        "Project client",
+                        "Platform user",
+                        "Development partner",
+                      ][index]}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
         className="contact-section section-shell"
         id="contact"
         aria-labelledby="contact-title"
@@ -551,6 +720,33 @@ function App() {
         <div className="contact-content">
           <h2 id="contact-title">{copy.contactTitle}</h2>
           <p>{copy.contactText}</p>
+          <form className="contact-form" onSubmit={handleContactSubmit}>
+            <label>
+              <span>{copy.formName}</span>
+              <input name="name" type="text" required autoComplete="name" />
+            </label>
+            <label>
+              <span>{copy.formEmail}</span>
+              <input name="email" type="email" required autoComplete="email" />
+            </label>
+            <label className="contact-form-wide">
+              <span>{copy.formSubject}</span>
+              <input name="subject" type="text" required />
+            </label>
+            <label className="contact-form-wide">
+              <span>{copy.formMessage}</span>
+              <textarea name="message" rows="5" required />
+            </label>
+            <button className="contact-submit contact-form-wide" type="submit">
+              {copy.formSubmit}
+              <Send size={16} />
+            </button>
+            {formStatus && (
+              <p className="form-status contact-form-wide" role="status">
+                {formStatus}
+              </p>
+            )}
+          </form>
           <a className="contact-link" href={`mailto:${profile.email}`}>
             <span>{profile.email}</span>
             <span className="contact-link-icon">
@@ -589,11 +785,57 @@ function App() {
         <p>
           {copy.footerNote} <span>© {new Date().getFullYear()}</span>
         </p>
-        <a className="back-to-top" href="#top">
+        <a className="back-to-top" href="#top" aria-label={copy.backToTop}>
           <span>{copy.backToTop}</span>
-          <ArrowUpRight size={14} />
+          <ArrowUp size={14} />
         </a>
       </footer>
+      {codeProject && (
+        <div
+          className="code-modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setCodeProject(null);
+          }}
+        >
+          <section
+            className="code-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="code-modal-title"
+          >
+            <header>
+              <div>
+                <span className="code-modal-icon">
+                  <Terminal size={17} />
+                </span>
+                <div>
+                  <p>{copy.codeTitle}</p>
+                  <h2 id="code-modal-title">{copy.codeFile}</h2>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCodeProject(null)}
+                aria-label={isArabic ? "إغلاق" : "Close"}
+              >
+                <X size={19} />
+              </button>
+            </header>
+            <pre>
+              <code>{`const project = {
+  name: "${codeProject.name}",
+  stack: ${JSON.stringify(codeProject.tags)},
+  status: "${codeProject.status[language]}"
+};
+
+export default function ahmed() {
+  return build(project);
+}`}</code>
+            </pre>
+          </section>
+        </div>
+      )}
       <a
         className="whatsapp-float"
         href={profile.whatsapp}
