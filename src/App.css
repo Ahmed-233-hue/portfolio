@@ -755,8 +755,16 @@ html[lang="ar"] .contact-content h2 {
     margin-block: 72px;
   }
   .programming-inner {
-    grid-template-columns: 1fr;
     gap: 36px;
+  }
+  .programming-heading {
+    grid-template-columns: 1fr;
+  }
+  .programming-code {
+    width: min(280px, 100%);
+  }
+  .programming-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 620px) {
@@ -972,10 +980,49 @@ html[lang="ar"] .contact-content h2 {
 }
 .programming-inner {
   display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  align-items: end;
-  gap: 60px;
+  gap: 42px;
   padding-block: 105px;
+}
+.programming-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: end;
+  gap: 40px;
+}
+.programming-code {
+  min-height: 126px;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: #062d32;
+  direction: ltr;
+  color: #cbe6e1;
+  font: 500 11px/1.7 var(--mono);
+}
+.programming-code-dots {
+  display: flex;
+  gap: 5px;
+}
+.programming-code-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d77b64;
+}
+.programming-code-dots i:nth-child(2) {
+  background: #dfb56c;
+}
+.programming-code-dots i:nth-child(3) {
+  background: #91aa83;
+}
+.programming-code b {
+  color: #87d7cb;
+}
+.programming-code em {
+  color: #dfb56c;
+  font-style: normal;
 }
 .programming-heading h2 {
   max-width: 520px;
@@ -986,7 +1033,7 @@ html[lang="ar"] .programming-heading h2 {
   font-family: var(--arabic);
   line-height: 1.5;
 }
-.programming-heading > p:last-child {
+.programming-heading > div > p:last-child {
   max-width: 500px;
   margin: 0;
   color: var(--muted);
@@ -1273,11 +1320,28 @@ html[lang="ar"] .testimonial-card blockquote {
   .programming-inner {
     padding-block: 68px;
   }
+  .programming-heading,
+  .programming-heading > div:first-child {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
   .programming-heading h2 {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: normal;
+    white-space: normal;
     font-size: 31px;
   }
   .programming-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .programming-heading {
+    gap: 24px;
+  }
+  .programming-code {
+    width: 100%;
   }
   .programming-grid {
     grid-template-columns: 1fr;

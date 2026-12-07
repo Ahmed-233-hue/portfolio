@@ -723,12 +723,24 @@ function App() {
       >
         <div className="programming-inner section-shell">
           <div className="programming-heading">
-            <p className="section-eyebrow">
-              <span>03</span>
-              {copy.programmingEyebrow}
-            </p>
-            <h2 id="programming-title">{copy.programmingTitle}</h2>
-            <p>{copy.programmingText}</p>
+            <div>
+              <p className="section-eyebrow">
+                <span>03</span>
+                {copy.programmingEyebrow}
+              </p>
+              <h2 id="programming-title">{copy.programmingTitle}</h2>
+              <p>{copy.programmingText}</p>
+            </div>
+            <div className="programming-code" aria-hidden="true">
+              <span className="programming-code-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <code>
+                <b>const</b> stack = <em>["React", "Vite"]</em>;
+              </code>
+            </div>
           </div>
           <div className="programming-grid">
             {[
