@@ -7,13 +7,18 @@ import {
   ArrowUpRight,
   Asterisk,
   BookOpen,
+  Braces,
   Code2,
   Download,
   Globe2,
   Layers3,
   Mail,
   MessageCircle,
+  GitBranch,
   Microscope,
+  Network,
+  PenTool,
+  Rocket,
   Send,
   Sparkles,
   Store,
@@ -33,6 +38,63 @@ const profile = {
 };
 
 const techStack = ["React", "TypeScript", "JavaScript", "CSS", "Figma", "Git"];
+
+const extraProgrammingCards = [
+  {
+    name: "TypeScript",
+    level: 85,
+    icon: Braces,
+    detail: {
+      ar: "كود آمن بأنواع واضحة وأقل أخطاء.",
+      en: "Safer code with clear types and fewer errors.",
+    },
+  },
+  {
+    name: "CSS / Tailwind",
+    level: 88,
+    icon: PenTool,
+    detail: {
+      ar: "واجهات متجاوبة بتفاصيل بصرية دقيقة.",
+      en: "Responsive interfaces with precise visual detail.",
+    },
+  },
+  {
+    name: "Git & GitHub",
+    level: 90,
+    icon: GitBranch,
+    detail: {
+      ar: "إصدارات منظمة ومراجعة وتعاون جماعي.",
+      en: "Organized versions, reviews, and team collaboration.",
+    },
+  },
+  {
+    name: "Figma",
+    level: 80,
+    icon: PenTool,
+    detail: {
+      ar: "من التصميم للمقاسات والمكونات والكود.",
+      en: "From design to layout, components, and code.",
+    },
+  },
+  {
+    name: "REST APIs",
+    level: 82,
+    icon: Network,
+    detail: {
+      ar: "ربط واجهات البيانات بواجهات المستخدم.",
+      en: "Connecting application data to user interfaces.",
+    },
+  },
+  {
+    name: "Vercel",
+    level: 85,
+    icon: Rocket,
+    detail: {
+      ar: "نشر سريع ومراقبة الإصدارات بسهولة.",
+      en: "Fast deployment and straightforward release monitoring.",
+    },
+  },
+];
 
 const projects = [
   {
@@ -705,6 +767,31 @@ function App() {
                 <p>{detail}</p>
               </article>
             ))}
+            {extraProgrammingCards.map((skill, index) => {
+              const SkillIcon = skill.icon;
+              return (
+                <article
+                  className="programming-card skill-card"
+                  key={skill.name}
+                >
+                  <span>0{index + 4}</span>
+                  <SkillIcon size={21} strokeWidth={1.6} />
+                  <h3>{skill.name}</h3>
+                  <p>{skill.detail[language]}</p>
+                  <div
+                    className="skill-level"
+                    role="progressbar"
+                    aria-label={`${skill.name}: ${skill.level}%`}
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow={skill.level}
+                  >
+                    <span style={{ width: `${skill.level}%` }} />
+                  </div>
+                  <strong>{skill.level}%</strong>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
