@@ -568,7 +568,7 @@ function App() {
             <span>{copy.projectLabel}</span>
           </div>
           <div>
-            <strong>6+</strong>
+            <strong>9+</strong>
             <span>{copy.technologyLabel}</span>
           </div>
         </div>
